@@ -8,7 +8,7 @@ Open `index.html` (or the GitHub Pages site) to browse.
 
 | Course | Episode | Transcript |
 |---|---|---|
-| [Power in the Blood: Kit Langton](happy-path-programming-128-power-in-the-blood-dec-2026.html) | [Happy Path Programming #128, Dec 2026](https://youtube.com/watch?v=BBFHAtO5sQE) | — |
+| [Power in the Blood: Kit Langton](happy-path-programming-128-power-in-the-blood-dec-2026.html) | [Happy Path Programming #128, Dec 2026](https://youtube.com/watch?v=BBFHAtO5sQE) | [Cleaned transcript](happy-path-programming-128-transcript-dec-2026.md) |
 | [State of AI in 2026: Raschka and Lambert](lex-fridman-490-state-of-ai-jan-2026.html) | [Lex Fridman #490, Jan 2026](https://youtu.be/EV7WhVT270Q) | [Cleaned transcript](lex-fridman-490-transcript-jan-2026.md) |
 
 ## How the courses are made
