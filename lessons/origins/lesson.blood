@@ -1,0 +1,10 @@
+namespace origins
+
+struct Article { title: view str, body: view str }
+
+fn make_view(headline: str, fallback: str, text: str) -> Article {
+    if headline.len() > 0 { Article { title: headline, body: text } }
+    else { Article { title: fallback, body: text } }
+}
+
+fn revise(mut text: str) { text.push("!") }

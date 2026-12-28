@@ -1,0 +1,5 @@
+fn twice() -> u32 {
+    let h = Handle { id: 7 }
+    let id = close(move h)
+    id + close(move h)
+}

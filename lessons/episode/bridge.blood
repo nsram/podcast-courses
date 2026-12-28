@@ -1,0 +1,57 @@
+namespace episode
+
+// 1
+@export("effort")
+pub fn adjusted(weeks: f64, speed: f64) -> f64 { effort(weeks, speed) }
+
+// 2
+@export("order")
+pub fn order_step(state: u32) -> bool {
+    in_order(state >= 2, state % 2 == 1)
+}
+
+// 4
+@export("valid")
+pub fn valid(uses: u32, strict: bool) -> bool { valid_count(uses, strict) }
+
+@export("consume")
+pub fn consume(id: u32) -> u32 { use_once(id) }
+
+// 5
+@export("sample")
+pub fn sample(n: u32) -> u32 {
+    provide { Sample } { repeated(n) }
+}
+
+@export("fixed")
+pub fn fixed(n: u32) -> u32 {
+    provide { TestClock } { repeated(n) }
+}
+
+// 6
+@export("copies")
+pub fn count_copies(c: u32, h: u32, k: u32) -> u32 { copies(c, h, k) }
+
+// 7
+@export("letters")
+pub fn letters(op: u32, stage: u32, index: u32, pos: u32) -> u32 {
+    let i = index.to_u64()
+    let p = pos.to_u64()
+    let word = if stage == 0 {
+        let rows = nested(op)
+        if i < 2 { rows[0][i].clone() } else { rows[1][0].clone() }
+    } else if stage == 1 {
+        flatten(nested(op))[i].clone()
+    } else {
+        fused(op)[i].clone()
+    }
+    if p < word.len() { word.byte(p).to_u32() } else { 0 }
+}
+
+// 9
+@export("can_change")
+pub fn transition(state: u32) -> bool { can_change(state) }
+
+// 10
+@export("share")
+pub fn share(amount: u32, percent: u32) -> u32 { rounded_share(amount, percent) }

@@ -1,0 +1,11 @@
+namespace timing
+
+@export("finish")
+pub fn finish(a: u32, b: u32, prompt: bool) -> u32 {
+    scope_end(a, b, prompt)
+}
+
+@export("winner")
+pub fn winner(a: u32, b: u32) -> u32 {
+    first(a, b)
+}

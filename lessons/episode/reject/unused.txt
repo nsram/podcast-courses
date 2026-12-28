@@ -1,0 +1,4 @@
+fn unused() -> u32 {
+    let h = Handle { id: 7 }
+    h.id
+}

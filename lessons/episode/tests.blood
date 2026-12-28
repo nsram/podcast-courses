@@ -1,0 +1,30 @@
+namespace episode
+
+test "two independent clocks" {
+    provide { TestClock } { assert stamp() == 42 }
+    provide { Sample } { assert repeated(2) == 2000 }
+}
+
+test "one close" {
+    assert use_once(7) == 7
+    assert !valid_count(0, true)
+    assert valid_count(0, false)
+    assert !valid_count(2, false)
+}
+
+test "a nested transformation and a one-pass transformation agree" {
+    assert std.text.join(flatten(nested(0)), ",") == "ADA,GRACE,EDSGER"
+    assert std.text.join(flatten(nested(1)), ",") == "ada2,grace2,edsger1"
+    assert std.text.join(flatten(nested(2)), ",") == "ada,ecarg,regsde"
+    for i in 0..3u32 {
+        assert std.text.join(flatten(nested(i)), ",") == std.text.join(fused(i), ",")
+    }
+}
+
+test "calculators" {
+    assert effort(20.0, 4.0) == 5.0
+    assert rounded_share(5, 50) == 3
+    assert copies(4, 3, 2) == 24
+    assert !in_order(true, true)
+    assert !can_change(1)
+}

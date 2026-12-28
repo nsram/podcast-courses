@@ -1,0 +1,9 @@
+/candidate/
+/dist/
+.DS_Store
+__pycache__/
+*.pyc
+.blood/
+
+.venv/
+*.wasm

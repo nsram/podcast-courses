@@ -1,0 +1,5 @@
+Package {
+    name: "episode"
+    version: "0.1.0"
+    ffi: Ffi { symbols: ["effort", "order", "valid", "consume", "sample", "fixed", "copies", "letters", "can_change", "share"] }
+}

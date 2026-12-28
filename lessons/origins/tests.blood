@@ -1,0 +1,11 @@
+namespace origins
+
+test "read a title before changing the body" {
+    let a = "Title"
+    let b = "Backup"
+    let c = "Body"
+    let article = make_view(a, b, c)
+    assert article.title == "Title"
+    revise(mut c)
+    assert c == "Body!"
+}

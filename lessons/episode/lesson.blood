@@ -1,0 +1,104 @@
+namespace episode
+
+// 1
+fn effort(weeks: f64, speed: f64) -> f64 {
+    weeks / speed
+}
+
+// 2
+priv fn in_order(seen_second: bool, is_first: bool) -> bool {
+    !(seen_second && is_first)
+}
+
+// 4
+linear struct Handle { id: u32 }
+
+fn close(move h: Handle) -> u32 {
+    let Handle { id } = move h
+    id
+}
+
+fn use_once(id: u32) -> u32 {
+    let h = Handle { id: id }
+    close(move h)
+}
+
+fn valid_count(count: u32, linear_rule: bool) -> bool {
+    count == 1 || (count == 0 && !linear_rule)
+}
+
+// 5
+service Clock { fn now() -> u32 }
+
+layer Sample: Clock {
+    fn now() -> u32 { 1000 }
+}
+
+layer TestClock: Clock {
+    fn now() -> u32 { 42 }
+}
+
+fn stamp() -> u32 needs { Clock } {
+    Clock.now()
+}
+
+fn repeated(n: u32) -> u32 needs { Clock } {
+    let sum = 0u32
+    for _ in 0..n { sum += stamp() }
+    sum
+}
+
+// 6
+fn copies(crates: u32, helpers: u32, combos: u32) -> u32 {
+    crates * helpers * combos
+}
+
+// 7
+fn change(word: str, size: u64, op: u32) -> str {
+    if op == 0 { return std.text.ascii_upper_str(word) }
+    if op == 1 { return "${word}${size}" }
+    let out = ""
+    for i in 0..word.len() {
+        let end = word.len() - i
+        out.push(word[end - 1..end])
+    }
+    out
+}
+
+fn nested(op: u32) -> Vec<Vec<str>> {
+    let groups: Vec<Vec<str>> = [["ada", "grace"], ["edsger"]]
+    let result = Vec.new<Vec<str>>()
+    for group in groups {
+        let row = Vec.new<str>()
+        for word in group { row.push(change(word, group.len(), op)) }
+        result.push(move row)
+    }
+    result
+}
+
+fn flatten(rows: Vec<Vec<str>>) -> Vec<str> {
+    let result = Vec.new<str>()
+    for row in rows {
+        for word in row { result.push(word.clone()) }
+    }
+    result
+}
+
+fn fused(op: u32) -> Vec<str> {
+    let groups: Vec<Vec<str>> = [["ada", "grace"], ["edsger"]]
+    let result = Vec.new<str>()
+    for group in groups {
+        for word in group { result.push(change(word, group.len(), op)) }
+    }
+    result
+}
+
+// 9
+fn can_change(state: u32) -> bool {
+    state != 1
+}
+
+// 10
+fn rounded_share(amount: u32, percent: u32) -> u32 {
+    (amount * percent + 50) / 100
+}

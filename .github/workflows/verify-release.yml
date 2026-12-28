@@ -1,0 +1,45 @@
+name: Verify Blood release
+on:
+  schedule:
+    - cron: '24 8 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install compiler prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld python3-venv
+          clang --version
+          wasm-ld --version
+          node --version
+      - name: Verify the newest upstream release
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = workflow_dispatch ]; then
+            python3 tools/check-release.py --force
+          else
+            python3 tools/check-release.py
+          fi
+      - name: Exercise the offline reader
+        if: hashFiles('candidate/*-candidate.html') != ''
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install 'playwright==1.62.0'
+          .venv/bin/python -m playwright install --with-deps chromium
+          .venv/bin/python tools/smoke.py candidate/*-candidate.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: review-blood-candidate
+          path: candidate/
+          if-no-files-found: ignore
+          retention-days: 7

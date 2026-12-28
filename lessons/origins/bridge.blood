@@ -1,0 +1,8 @@
+namespace origins
+
+@export("allows")
+pub fn allows(mask: u32, input: u32) -> bool {
+    if input < 2 { mask % 2 == 0 }
+    else if input == 2 { mask < 2 }
+    else { true }
+}

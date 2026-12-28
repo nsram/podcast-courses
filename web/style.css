@@ -1,0 +1,17 @@
+.wasm-tour,.trace-blood{background:#eef5ef;border:1px solid #bcd7c8;border-radius:15px;margin:22px 0;padding:20px}
+.wasm-tour h2{font:600 clamp(1.55rem,3.7vw,2.2rem)/1.16 Georgia,serif;letter-spacing:-.035em;margin:14px 0 10px}
+.wasm-tour p,.trace-blood p{font-size:.93rem;line-height:1.55;color:#31534e;margin:7px 0 14px}
+.wt-head,.wbrow{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}.wt-head .eyebrow{margin:0}
+#runtime,.wbrow span,.jump-cards span{font:600 .78rem/1.4 ui-monospace,monospace;color:#14634e}
+.jump-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.jump-cards a{display:grid;grid-template-columns:1fr auto;padding:12px 15px;text-decoration:none;border:1px solid #c2d4c9;border-radius:10px;background:var(--card);color:var(--ink);align-items:center;line-height:1.4}
+.jump-cards strong{font-size:.94rem}.jump-cards b{grid-column:2;grid-row:1/3;font-size:1.25rem;color:var(--green)}.jump-cards a:hover{border-color:var(--green)}
+.lab-skip{display:inline-block;font-size:.87rem;font-weight:700;margin:0 0 10px}.lab{scroll-margin-top:12px}
+.trace-blood{padding:16px;margin:16px 0 10px}.receipt{line-height:1.55;font-size:.94rem}.receipt strong{color:var(--green)}
+.trace-blood summary{color:#12563f;font-size:.91rem;cursor:pointer;font-weight:650;padding:9px 0}
+.trace-blood details{border-top:1px solid #b6cfbf;margin-top:6px}
+.trace-blood pre{font: .84rem/1.6 ui-monospace,monospace;color:#fcf3db;background:#122f34;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:10px;padding:14px;margin:8px 0 0;max-height:480px;overflow:auto}
+.trace-blood .wb-copy{margin:0 0 5px}.wb-result summary{color:var(--ink);font:600 .84rem/1.45 ui-monospace,monospace}.wb-result{background:#fffefa;border-radius:7px;padding:3px 11px}
+.lab [hidden]{display:none!important}
+@media(max-width:640px){.jump-cards{grid-template-columns:1fr}.trace-blood,.wasm-tour{padding:13px}.trace-blood pre{font-size:12px;padding:10px}.lab{padding:12px}.lab .trow,.lab .trow>*,.lab-grid>*{min-width:0;overflow-wrap:anywhere}.lab .metrics{grid-template-columns:1fr 1fr}}
+@media print{.lab-skip,.jump-cards,.wb-copy{display:none}}
